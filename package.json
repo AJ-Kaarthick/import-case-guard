@@ -96,12 +96,12 @@
   },
   "scripts": {
     "vscode:prepublish": "npm run build",
-    "build": "node esbuild.config.mjs --production",
+    "build": "node esbuild.config.mjs --production && node scripts/verify-bundle.mjs",
     "dev": "node esbuild.config.mjs",
     "typecheck": "tsc --noEmit",
     "test": "npm run test:all",
-    "test:all": "node scripts/setup-test-vscode.mjs && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
-    "package": "vsce package --no-dependencies"
+    "test:all": "node esbuild.config.mjs --production && node scripts/setup-test-vscode.mjs && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "package": "vsce package --no-dependencies && node scripts/verify-bundle.mjs --vsix"
   },
   "devDependencies": {
     "@types/node": "^20.12.7",
